@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Readiness"
+  short_description: "Assess frontend release readiness"
+  default_prompt: "Use $release-readiness to produce a read-only go/no-go assessment for this completed frontend change."

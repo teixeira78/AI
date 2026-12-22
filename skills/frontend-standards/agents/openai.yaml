@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Standards"
+  short_description: "Apply frontend engineering standards"
+  default_prompt: "Use $frontend-standards for this frontend task."

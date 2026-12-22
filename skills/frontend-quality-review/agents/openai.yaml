@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Quality Review"
+  short_description: "Review completed frontend changes"
+  default_prompt: "Use $frontend-quality-review to validate this completed frontend change."

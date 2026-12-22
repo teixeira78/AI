@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan With Me"
+  short_description: "Clarify and plan work before implementation"
+  default_prompt: "Use $plan-with-me to grill me on this idea, then produce a read-only implementation handoff."

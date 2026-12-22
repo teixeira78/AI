@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code With Me"
+  short_description: "Implement and manually validate frontend work"
+  default_prompt: "Use $code-with-me to implement this approved frontend handoff, then run a bounded Manual Tester review."

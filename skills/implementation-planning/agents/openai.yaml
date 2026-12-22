@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Planning"
+  short_description: "Plan frontend work before coding"
+  default_prompt: "Use $implementation-planning to create a reviewed implementation handoff for this ticket."

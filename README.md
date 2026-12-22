@@ -1,52 +1,69 @@
 # AI-assisted frontend development
 
-A personal portfolio of my approach to AI-assisted software development, with a focus on frontend architecture, specialised agents and maintaining human control over delivery.
+A collection of the AI skills and workflows I use to support frontend engineering, from clarifying product requirements to reviewing code and assessing release readiness.
 
-The aim is not to have one agent implement an entire feature autonomously. Instead, each agent has a specific responsibility and reports its findings to an orchestrator. I review the outcome at each stage before deciding whether the next stage should begin.
+I use specialised agents rather than asking a single agent to deliver a feature from start to finish. The session agent acts as an orchestrator, consolidates the findings and presents them for my review. I decide whether to proceed, revise the plan or stop.
 
 ## Feature delivery workflow
 
 ```mermaid
 flowchart TD
-    A[Specification and ticket] --> B[Investigator]
-    B --> G1{Human approval via orchestrator}
-    G1 -->|Clarification needed| A
-    G1 -->|Approved| C[Frontend architect]
-    C --> G2{Human reviews implementation plan}
+    A[Specification or product idea] --> B[Product discovery / clarification]
+    B --> G1{Human approval}
+    G1 -->|Clarify| B
+    G1 -->|Approved| J[Jira release and story planning if needed]
+    J --> C[Implementation planning]
+    C --> G2{Human approves plan}
     G2 -->|Revise| C
-    G2 -->|Approved| D[Frontend developer agents]
+    G2 -->|Approved| D[Frontend implementation]
     D --> G3{Human reviews implementation report}
     G3 -->|Revise| D
-    G3 -->|Approved| E[Tester]
-    E --> G4{Human reviews test findings}
-    G4 -->|Failed| D
-    G4 -->|Passed and approved| F[Code reviewer]
+    G3 -->|Approved| E[Manual testing]
+    E --> G4{Human reviews evidence}
+    G4 -->|Fix required| D
+    G4 -->|Approved| F[Independent quality review]
     F --> G5{Human reviews findings}
-    G5 -->|Changes required| D
-    G5 -->|Approved| H[Final human review and merge]
+    G5 -->|Fix required| D
+    G5 -->|Approved| R[Release readiness]
+    R --> H[Final human decision]
 ```
 
-| Role | Responsibility |
+The orchestrator passes the relevant context and previous findings between stages. The focused Code With Me workflow allows one bounded remediation pass; unresolved issues are reported for a human decision rather than triggering an unbounded retry loop. Broader quality review selects the applicable specialists and can run independent reviews in parallel.
+
+## My skills
+
+| Skill | Purpose |
 | --- | --- |
-| Investigator | Compare the specification and ticket, identify gaps and surface questions before implementation. |
-| Frontend architect | Examine the existing architecture, determine an implementation approach and break work into scoped tasks. |
-| Orchestrator | Coordinate agents, consolidate their reports and request approval before advancing the workflow. |
-| Frontend developer | Implement assigned tasks using the agreed plan and frontend development standards. |
-| Tester | Validate acceptance criteria, report failures and return findings for correction. |
-| Code reviewer | Assess code quality, architectural consistency, maintainability and potential regressions. |
+| [Product Discovery](skills/product-discovery/SKILL.md) | Clarify user value, requirements, scope, priorities and open decisions. |
+| [Plan With Me](skills/plan-with-me/SKILL.md) | Clarify requirements through an interactive interview and focused business analysis and architecture review. |
+| [Jira Release Planning](skills/jira-release-planning/SKILL.md) | Turn agreed scope into traceable release, epic and story drafts. |
+| [Implementation Planning](skills/implementation-planning/SKILL.md) | Create a reviewed implementation handoff covering technical approach, acceptance criteria and test scenarios. |
+| [Frontend Standards](skills/frontend-standards/SKILL.md) | Maintain consistent engineering conventions across frontend development. |
+| [Frontend Architecture](skills/frontend-architecture/SKILL.md) | Apply feature organisation, shared UI, localisation, component and testing conventions. |
+| [Frontend Implementation](skills/frontend-implementation/SKILL.md) | Implement approved work, run focused checks and report evidence. |
+| [Code With Me](skills/code-with-me/SKILL.md) | Coordinate implementation, manual validation and bounded remediation. |
+| [Frontend Quality Review](skills/frontend-quality-review/SKILL.md) | Coordinate independent code, accessibility, UX and other risk-focused reviews. |
+| [Release Readiness](skills/release-readiness/SKILL.md) | Assess readiness using acceptance criteria, findings, test evidence and release risks. |
 
-## How I manage AI-assisted development
+### How I manage AI-assisted development
 
-- **Human approval:** agents report back to the orchestrator; I review the evidence and approve or revise the next step. Full automation is possible in principle, but I prefer explicit approval points.
-- **Context management:** I use approximately 60% context utilisation as a working handoff threshold where usage is available. The outgoing agent records decisions, findings and remaining work so its replacement can continue. This is a precaution, not a guarantee against hallucinations.
-- **Model selection:** stronger reasoning models support architecture and orchestration; more economical models handle scoped implementation tasks after the groundwork has been established.
-- **Frontend standards:** reusable skills guide component organisation, architecture and consistent implementation.
-- **Requirements clarification:** I also use an interactive questioning approach to expose decisions and edge cases before committing to an implementation.
+- **Human approval:** I review agent reports through the orchestrator before initiating the next stage. Agents do not independently approve risks, merge or deploy.
+- **Traceability:** Findings receive stable IDs (for example, BA-001, FD-001 and MT-001). Those IDs are carried forward as work moves between agents.
+- **Context management:** I use around 60% context utilisation as a working handoff threshold where usage is available. The outgoing agent records decisions, findings and remaining work so a fresh agent can continue. This is a precaution, not a guarantee against hallucinations.
+- **Model selection:** I use stronger reasoning models for architecture and orchestration and more economical models for clearly scoped implementation tasks.
+- **Quality:** Testing and code review are distinct responsibilities. Evidence, assumptions and untested areas are explicitly separated.
 
-## Repository contents
+## Workflow documentation
 
-- [Feature delivery workflow](workflows/feature-delivery.md) — stage responsibilities and feedback loops.
+- [Feature delivery](workflows/feature-delivery.md) — stages, approval points and feedback loops.
 - [Agent handoff template](templates/agent-handoff.md) — an illustrative continuity document.
-- Personal skill definitions will be added separately.
 
-The documentation describes my working approach; it is not an executable automation framework. This public portfolio excludes employer and client source code, internal specifications and confidential material.
+## Third-party skills
+
+I also use Grill Me, Handoff and Teach from [Matt Pocock](https://github.com/mattpocock/skills), and Find Skills from [Vercel](https://github.com/vercel-labs/skills). Their local copies and attribution are kept [separately](third-party/README.md) from the skills I developed.
+
+## About this portfolio
+
+The personal skill files are public-safe versions of my existing skills, with commercial project identifiers, internal package references and project-specific model configuration removed. Their original workflow logic and guardrails are retained.
+
+The skills reference named specialist personas configured in my development environment. Those persona definitions are not included in this archive, so this repository illustrates the workflow and skill instructions rather than providing a complete executable orchestration framework. It contains no commercial source code or client specifications.

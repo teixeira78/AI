@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Discovery"
+  short_description: "Clarify product scope and priorities"
+  default_prompt: "Use $product-discovery to turn these requirements into an approved product discovery handoff."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jira Release Planning"
+  short_description: "Draft releases, epics, and stories"
+  default_prompt: "Use $jira-release-planning to turn this approved discovery into a Jira delivery draft."
